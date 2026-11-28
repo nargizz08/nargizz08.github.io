@@ -32,7 +32,7 @@ if (toggle && menu) {
 }
 
 const revealItems = document.querySelectorAll(
-  "main .hero-copy, main .portrait, main .page-intro, main .fact, main .project-card, main .note-card, .site-footer .github-link"
+  "main .hero-copy, main .portrait, main .panel, main .page-intro, main .fact, main .project-card, main .note-card, .site-footer .github-link"
 );
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
