@@ -32,7 +32,7 @@ if (toggle && menu) {
 }
 
 const revealItems = document.querySelectorAll(
-  "main .hero-copy, main .portrait, main .panel, main .page-intro, main .fact, main .project-card, main .note-card, .site-footer .github-link"
+  "main .hero-copy, main .portrait, main .panel, main .page-intro, main .fact, main .project-card, main .interest-item, .site-footer .github-link"
 );
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -46,9 +46,13 @@ if ("IntersectionObserver" in window && !reduceMotion) {
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -32px 0px" });
 
+  let interestIndex = 0;
   revealItems.forEach((item, index) => {
     item.classList.add("scroll-reveal");
-    item.style.setProperty("--reveal-delay", `${Math.min(index % 4, 3) * 80}ms`);
+    const delay = item.matches(".interest-item")
+      ? interestIndex++ * 150
+      : Math.min(index % 4, 3) * 80;
+    item.style.setProperty("--reveal-delay", `${delay}ms`);
     revealObserver.observe(item);
   });
 }
