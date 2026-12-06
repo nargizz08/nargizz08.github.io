@@ -31,6 +31,16 @@ if (toggle && menu) {
   });
 }
 
+document.querySelectorAll(".project-card").forEach((card) => {
+  card.addEventListener("click", (event) => {
+    if (event.target.closest(".project-watch")) {
+      return;
+    }
+
+    card.classList.toggle("is-active");
+  });
+});
+
 const revealItems = document.querySelectorAll(
   "main .hero-copy, main .portrait, main .panel, main .page-intro, main .fact, main .project-card, main .interest-item, .site-footer .github-link"
 );
