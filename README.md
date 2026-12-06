@@ -7,7 +7,6 @@ A simple personal portfolio built with HTML, CSS, and JavaScript for a course si
 - `index.html` — Home
 - `about.html` — About
 - `projects.html` — Projects
-- `notes.html` — Notes and reflections
 
 The navigation bar and footer are repeated on each page so the site works without a build step. `js/main.js` marks the current page and toggles the menu on small screens. Shared styles live in `css/style.css`.
 
@@ -18,7 +17,6 @@ nargizz08.github.io/
 ├── index.html
 ├── about.html
 ├── projects.html
-├── notes.html
 ├── css/
 │   └── style.css
 ├── js/
