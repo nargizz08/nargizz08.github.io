@@ -66,9 +66,7 @@ if (logicResume) {
     });
 
     progress.textContent = `${unlockedGates.size}/3 unlocked`;
-    if (unlockedGates.size === 3 && completion.hidden) {
-      completion.hidden = false;
-    }
+    completion.hidden = unlockedGates.size !== 3;
   };
 
   const updateGate = () => {

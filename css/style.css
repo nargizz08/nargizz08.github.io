@@ -834,6 +834,220 @@ main .interest-item:active {
   text-shadow: 0 0 10px rgba(140, 59, 71, 0.6);
 }
 
+.minigame-launch {
+  display: flex;
+  justify-content: center;
+  max-width: 54rem;
+  margin-top: 1.5rem;
+}
+
+.minigame-start {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(232, 152, 172, 0.7);
+  background: rgba(140, 59, 71, 0.46);
+  color: #f7dce3;
+  box-shadow: 0 0 18px rgba(232, 152, 172, 0.12);
+}
+
+.minigame-start::before {
+  position: absolute;
+  z-index: -1;
+  inset: -7px;
+  border-radius: 14px;
+  background: rgba(232, 152, 172, 0.22);
+  content: "";
+  filter: blur(12px);
+  opacity: 0.55;
+  animation: minigame-glow-pulse 2.6s ease-in-out infinite;
+}
+
+.minigame-start:hover {
+  background: rgba(140, 59, 71, 0.72);
+  border-color: #e898ac;
+  box-shadow: 0 0 24px rgba(232, 152, 172, 0.28);
+}
+
+.minigame-start:hover::before {
+  opacity: 0.88;
+}
+
+.minigame-modal[hidden] {
+  display: none;
+}
+
+.minigame-modal {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(6, 4, 5, 0.84);
+  backdrop-filter: blur(8px);
+}
+
+.minigame-dialog {
+  width: min(820px, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  padding: 1.1rem;
+  border: 1px solid rgba(232, 152, 172, 0.38);
+  border-radius: 10px;
+  background: #120a0d;
+  box-shadow: 0 0 35px rgba(232, 152, 172, 0.13), 0 24px 70px rgba(0, 0, 0, 0.65);
+}
+
+.minigame-header,
+.minigame-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.minigame-header {
+  margin-bottom: 0.65rem;
+}
+
+.minigame-header h2 {
+  margin: 0;
+  font-size: 1.65rem;
+}
+
+.minigame-header .eyebrow {
+  margin-bottom: 0.15rem;
+  color: #e898ac;
+}
+
+.minigame-close {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.minigame-close:hover {
+  border-color: #e898ac;
+  background: rgba(232, 152, 172, 0.08);
+  color: #f3c4d1;
+}
+
+.minigame-hud {
+  justify-content: flex-start;
+  margin-bottom: 0.55rem;
+  color: #9e7a83;
+  font-size: 0.73rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.minigame-hud strong {
+  color: #e898ac;
+  font-variant-numeric: tabular-nums;
+}
+
+.minigame-stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(232, 152, 172, 0.24);
+  border-radius: 8px;
+  background: #120a0d;
+}
+
+.minigame-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: manipulation;
+}
+
+.minigame-milestone {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #e898ac;
+  border-radius: 999px;
+  background: rgba(18, 10, 13, 0.9);
+  color: #f8dae3;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+  box-shadow: 0 0 24px rgba(232, 152, 172, 0.42);
+  animation: milestone-pop 1.6s ease both;
+}
+
+.minigame-milestone[hidden],
+.minigame-game-over[hidden] {
+  display: none;
+}
+
+.minigame-game-over {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.75rem;
+  background: rgba(18, 10, 13, 0.78);
+  backdrop-filter: blur(3px);
+}
+
+.minigame-game-over p {
+  margin: 0;
+  color: #e898ac;
+  font-family: var(--serif);
+  font-size: 2rem;
+}
+
+.minigame-play-again {
+  border-color: #e898ac;
+  background: rgba(140, 59, 71, 0.68);
+  color: #f8dae3;
+}
+
+.minigame-help {
+  margin: 0.65rem 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+.minigame-help kbd {
+  padding: 0.08rem 0.28rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: #e898ac;
+  font: inherit;
+}
+
+@keyframes milestone-pop {
+  0% { opacity: 0; transform: translate(-50%, 10px) scale(0.8); }
+  18%, 72% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -8px) scale(1.05); }
+}
+
+@keyframes minigame-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.08);
+  }
+}
+
 @keyframes resume-card-reveal {
   from {
     opacity: 0;

@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <script src="js/minigame.js" defer></script>
 </head>
 <body data-page="about">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -181,7 +182,7 @@
           <div class="resume-unlocked" hidden>
             <p class="resume-card-kicker">OR Gate Unlocked</p>
             <h3>Languages &amp; Teamwork</h3>
-            <p>I speak Azerbaijani, Russian, and English. Working with Team 39 on our Hour of Code, Logic Gates and EV3 Robotics demonstarted to me the power of connecting and sharing ideas.</p>
+            <p>I speak Azerbaijani, Russian, and English. Working with Team 39 on our Hour of Code, Logic Gates and EV3 Robotics demonstrated to me the power of connecting and sharing ideas.</p>
           </div>
         </article>
 
@@ -193,7 +194,7 @@
           <div class="resume-unlocked" hidden>
             <p class="resume-card-kicker">XOR Gate Unlocked</p>
             <h3>Beyond the Numbers</h3>
-            <p>I need enough space for creativeness too. Sketching and trying different styles, especially journaling over the last 3-4 years have helped keep balance between academic and personal life.</p>
+            <p>I need space for creativity too. Sketching and trying different styles, especially journaling over the last 3-4 years have helped keep balance between academic and personal life.</p>
           </div>
         </article>
       </div>
@@ -202,7 +203,36 @@
         <span aria-hidden="true">✦</span> All Gates Unlocked — Full Profile Complete
       </p>
     </section>
+
+    <div class="minigame-launch">
+      <button class="button minigame-start" type="button" data-minigame-open>Start the Mini Game</button>
+    </div>
   </main>
+
+  <div class="minigame-modal" data-minigame-modal hidden>
+    <div class="minigame-dialog" role="dialog" aria-modal="true" aria-labelledby="minigame-title">
+      <div class="minigame-header">
+        <div>
+          <p class="eyebrow">Cyber Runner</p>
+          <h2 id="minigame-title">Logic Leap</h2>
+        </div>
+        <button class="minigame-close" type="button" data-minigame-close aria-label="Close mini game">×</button>
+      </div>
+      <div class="minigame-hud" aria-live="polite">
+        <span>Score: <strong data-minigame-score>0</strong></span>
+        <span>High Score: <strong data-minigame-high>0</strong></span>
+      </div>
+      <div class="minigame-stage">
+        <canvas width="760" height="420" data-minigame-canvas aria-label="Cyber Runner platform game"></canvas>
+        <div class="minigame-milestone" data-minigame-milestone hidden></div>
+        <div class="minigame-game-over" data-minigame-over hidden>
+          <p>Signal Lost</p>
+          <button class="button minigame-play-again" type="button" data-minigame-restart>Play Again</button>
+        </div>
+      </div>
+      <p class="minigame-help">Press <kbd>Space</kbd>, <kbd>↑</kbd>, or click/tap to double-jump.</p>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="site-footer-inner">
