@@ -52,6 +52,11 @@
   let gameElapsed = 0;
   let lastSpikeWorldDistance = -Infinity;
   let nextMilestone = 100;
+  let runStartingHighScore = 0;
+  let highScoreCelebrated = false;
+  let celebrationStartedAt = 0;
+  let celebrationColor = "#e898ac";
+  const triggeredMilestones = new Set();
 
   const randomBetween = (minimum, maximum) => (
     minimum + Math.random() * (maximum - minimum)
@@ -130,6 +135,11 @@
     gameElapsed = 0;
     lastSpikeWorldDistance = -Infinity;
     nextMilestone = 100;
+    triggeredMilestones.clear();
+    runStartingHighScore = highScore;
+    highScoreCelebrated = false;
+    celebrationStartedAt = 0;
+    celebrationColor = "#e898ac";
     player.y = 315;
     player.velocityY = 0;
     player.jumps = 0;
@@ -156,37 +166,68 @@
   };
 
   const emitMilestoneParticles = () => {
-    for (let index = 0; index < 48; index += 1) {
+    for (let index = 0; index < 45; index += 1) {
       const angle = (Math.PI * 2 * index) / 48;
       const speed = randomBetween(70, 190);
+      const colors = ["#e898ac", "#ffd166", "#ffffff"];
       particles.push({
         x: width / 2,
         y: height / 2,
         velocityX: Math.cos(angle) * speed,
         velocityY: Math.sin(angle) * speed,
-        life: randomBetween(0.75, 1.35),
-        size: randomBetween(2, 5)
+        life: randomBetween(1.1, 1.75),
+        size: randomBetween(2, 5),
+        color: colors[index % colors.length]
       });
     }
   };
 
-  const showMilestone = (score) => {
-    milestoneBanner.textContent = `Milestone ${score} · Neon Link`;
+  const showCelebration = (message, color = "#e898ac") => {
+    milestoneBanner.textContent = message;
     milestoneBanner.hidden = false;
     milestoneBanner.style.animation = "none";
     void milestoneBanner.offsetWidth;
     milestoneBanner.style.animation = "";
-    emitMilestoneParticles();
+    celebrationStartedAt = performance.now();
+    celebrationColor = color;
+    canvas.classList.add("is-celebrating");
     window.clearTimeout(milestoneTimeout);
     milestoneTimeout = window.setTimeout(() => {
       milestoneBanner.hidden = true;
-    }, 1600);
+      canvas.classList.remove("is-celebrating");
+      celebrationStartedAt = 0;
+    }, 2000);
+  };
+
+  const showMilestone = (score) => {
+    emitMilestoneParticles();
+    showCelebration(`★ ${score} PTS MILESTONE! ★`, "#e898ac");
+  };
+
+  const showHighScoreCelebration = () => {
+    for (let index = 0; index < 50; index += 1) {
+      const angle = (Math.PI * 2 * index) / 50;
+      const speed = randomBetween(90, 220);
+      particles.push({
+        x: width / 2,
+        y: height / 2,
+        velocityX: Math.cos(angle) * speed,
+        velocityY: Math.sin(angle) * speed,
+        life: randomBetween(1.25, 1.85),
+        size: randomBetween(2.5, 5.5),
+        color: index % 2 === 0 ? "#ffd166" : "#e898ac"
+      });
+    }
+    showCelebration("👑 NEW HIGH SCORE! 👑", "#ffd166");
   };
 
   const checkMilestones = () => {
     const score = getScore();
     while (score >= nextMilestone) {
-      showMilestone(nextMilestone);
+      if (!triggeredMilestones.has(nextMilestone)) {
+        triggeredMilestones.add(nextMilestone);
+        showMilestone(nextMilestone);
+      }
       nextMilestone = nextMilestone === 100
         ? 500
         : nextMilestone === 500
@@ -194,6 +235,14 @@
           : nextMilestone === 1000
             ? 2000
             : nextMilestone + 1000;
+    }
+    if (
+      runStartingHighScore > 0 &&
+      !highScoreCelebrated &&
+      score > runStartingHighScore
+    ) {
+      highScoreCelebrated = true;
+      showHighScoreCelebration();
     }
   };
 
@@ -409,6 +458,20 @@
     context.clearRect(0, 0, width, height);
     drawBackground(time);
 
+    if (celebrationStartedAt > 0) {
+      const elapsed = (performance.now() - celebrationStartedAt) / 2000;
+      const opacity = Math.max(0, 1 - elapsed);
+      const pulse = 0.35 + Math.sin(elapsed * Math.PI * 8) * 0.2;
+      context.save();
+      context.globalAlpha = Math.max(0, opacity * (0.55 + pulse));
+      context.strokeStyle = celebrationColor;
+      context.lineWidth = 3;
+      context.shadowBlur = 28;
+      context.shadowColor = celebrationColor;
+      context.strokeRect(2, 2, width - 4, height - 4);
+      context.restore();
+    }
+
     platforms.forEach(drawPlatform);
 
     collectibles.forEach((bit) => {
@@ -427,9 +490,13 @@
     });
 
     particles.forEach((particle) => {
+      context.save();
       context.globalAlpha = Math.max(0, particle.life * 1.4);
-      context.fillStyle = "#e898ac";
+      context.fillStyle = particle.color || "#e898ac";
+      context.shadowBlur = 10;
+      context.shadowColor = particle.color || "#e898ac";
       context.fillRect(particle.x, particle.y, particle.size, particle.size);
+      context.restore();
     });
     context.globalAlpha = 1;
 

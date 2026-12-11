@@ -968,6 +968,10 @@ main .interest-item:active {
   touch-action: manipulation;
 }
 
+.minigame-stage canvas.is-celebrating {
+  animation: celebration-border-pulse 2s ease-out;
+}
+
 .minigame-milestone {
   position: absolute;
   top: 12%;
@@ -982,7 +986,7 @@ main .interest-item:active {
   text-transform: uppercase;
   transform: translateX(-50%);
   box-shadow: 0 0 24px rgba(232, 152, 172, 0.42);
-  animation: milestone-pop 1.6s ease both;
+  animation: milestone-pop 2s ease both;
 }
 
 .minigame-milestone[hidden],
@@ -1034,6 +1038,18 @@ main .interest-item:active {
   0% { opacity: 0; transform: translate(-50%, 10px) scale(0.8); }
   18%, 72% { opacity: 1; transform: translate(-50%, 0) scale(1); }
   100% { opacity: 0; transform: translate(-50%, -8px) scale(1.05); }
+}
+
+@keyframes celebration-border-pulse {
+  0% {
+    box-shadow: inset 0 0 0 rgba(232, 152, 172, 0);
+  }
+  18% {
+    box-shadow: inset 0 0 18px rgba(232, 152, 172, 0.5), 0 0 24px rgba(232, 152, 172, 0.25);
+  }
+  100% {
+    box-shadow: inset 0 0 0 rgba(232, 152, 172, 0);
+  }
 }
 
 @keyframes minigame-glow-pulse {
